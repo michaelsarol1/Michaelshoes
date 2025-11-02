@@ -1,0 +1,54 @@
+{% extends '_base.html' %}
+
+{% block title %}Checkout - Michael Shoes{% endblock %}
+
+{% block content %}
+  <section class="container checkout">
+    <h2 class="page-title">Checkout</h2>
+    <div class="checkout-layout">
+      <div class="checkout-card">
+        <form method="POST" class="checkout-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Full name</label>
+              <input class="form-control" name="fullname" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-control" name="email" placeholder="Email" type="email" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input class="form-control" name="phone" placeholder="Phone" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Card number (test)</label>
+              <input class="form-control" name="card" placeholder="Card number (test)" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Shipping address</label>
+            <textarea class="form-control" name="address" placeholder="Shipping address" required style="height:140px"></textarea>
+          </div>
+
+          <div class="form-actions">
+            <a href="{{ url_for('cart') }}" class="btn btn-ghost">Back to cart</a>
+            <button class="btn btn-primary" type="submit">Place order</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="checkout-summary">
+        <div class="summary-panel">
+          <h3>Order summary</h3>
+          <div class="muted" style="margin-bottom:12px">You have {{ session.get('cart')|length if session.get('cart') else 0 }} items in your cart</div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:8px"><div>Subtotal</div><div>₱{{ total }}</div></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:16px"><div>Shipping</div><div>Free</div></div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-bottom:16px"><div>Total</div><div>₱{{ total }}</div></div>
+          <small class="muted">By placing an order you agree to our Terms and Conditions.</small>
+        </div>
+      </aside>
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends '_base.html' %}
+
+{% block title %}Admin - Orders{% endblock %}
+
+{% block content %}
+  <h2>All Orders (Admin)</h2>
+  {% if orders and orders|length > 0 %}
+    <table class="orders">
+      <thead><tr><th>#</th><th>User</th><th>Total</th><th>Status</th><th>When</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.user_id or 'guest' }}</td>
+            <td>₱{{ o.total }}</td>
+            <td>{{ o.status }}</td>
+            <td>{{ o.created_at }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('admin_update_order', oid=o.id) }}">
+                <select name="status">
+                  <option {% if o.status=='pending' %}selected{% endif %}>pending</option>
+                  <option {% if o.status=='processing' %}selected{% endif %}>processing</option>
+                  <option {% if o.status=='shipped' %}selected{% endif %}>shipped</option>
+                  <option {% if o.status=='delivered' %}selected{% endif %}>delivered</option>
+                </select>
+                <button class="btn" type="submit">Update</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No orders yet.</p>
+  {% endif %}
+{% endblock %}

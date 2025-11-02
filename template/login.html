@@ -1,0 +1,44 @@
+{% extends '_base.html' %}
+
+{% block title %}Login - Michael Shoes{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width:420px;margin:60px auto">
+  <div style="text-align:center;margin-bottom:40px">
+    <h1 style="font-size:2rem;margin-bottom:16px">Welcome Back</h1>
+    <p class="muted">Log in to your account to access your orders and preferences.</p>
+  </div>
+
+  <div class="card" style="padding:32px">
+    <form method="POST" class="login-form">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input id="username" name="username" class="form-control" placeholder="Enter your username" required>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input id="password" name="password" type="password" class="form-control" placeholder="Enter your password" required>
+      </div>
+
+      <button class="btn btn-primary" type="submit" style="width:100%;margin-top:24px">
+        Log In
+      </button>
+      
+      <div style="text-align:center;margin-top:24px">
+        <p class="muted">Don't have an account?
+          <a href="{{ url_for('register') }}" style="margin-left:4px">Create one now</a>
+        </p>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+document.querySelector('.login-form').addEventListener('submit', function(e) {
+  const btn = this.querySelector('[type="submit"]');
+  btn.classList.add('loading');
+  btn.disabled = true;
+});
+</script>
+{% endblock %}

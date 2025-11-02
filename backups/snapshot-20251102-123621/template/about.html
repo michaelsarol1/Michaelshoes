@@ -1,0 +1,33 @@
+{% extends '_base.html' %}
+
+{% block title %}About - Michael Shoes{% endblock %}
+
+{% block content %}
+<main class="container" style="padding:48px 24px;">
+  <div class="about-content card" style="max-width:900px;margin:0 auto;padding:32px;background:rgba(0,0,0,0.55);color:#fff">
+    <h2 style="color:var(--accent);font-size:2.5rem;margin-bottom:16px">About Michael Shoes</h2>
+    <p style="text-align:justify;line-height:1.7">Welcome to Michael Shoes, where passion meets craftsmanship. We are dedicated to creating high-quality, stylish shoes that cater to your every need. Our journey began with a simple vision: to provide comfortable, durable, and fashionable footwear for everyone.</p>
+    <p style="text-align:justify;line-height:1.7">Our team consists of experienced designers and skilled artisans who pour their hearts into every pair of shoes we make. We believe in using only the finest materials and employing the latest techniques to ensure that our products not only look good but also stand the test of time.</p>
+    <p style="text-align:justify;line-height:1.7">At Michael Shoes, we understand that shoes are more than just an accessory; they are an essential part of your daily life. Whether you're looking for athletic sneakers, elegant casual shoes, or sturdy running shoes, we have something for you. We are committed to providing exceptional customer service and ensuring that your shopping experience is seamless and enjoyable.</p>
+    <p style="text-align:justify;line-height:1.7">Thank you for choosing Michael Shoes. We are excited to be a part of your journey and look forward to providing you with the perfect pair of shoes for every occasion.</p>
+
+    <div class="team-section" style="display:flex;gap:24px;margin-top:28px;justify-content:center;flex-wrap:wrap">
+      <div class="team-member" style="text-align:center;color:#fff">
+        <img src="{{ url_for('static', filename='s1.avif') }}" alt="Founder" style="width:120px;height:120px;border-radius:999px;object-fit:cover">
+        <div style="font-weight:600;margin-top:8px">Michael</div>
+        <div class="muted" style="color:#d1d5db">Founder &amp; Designer</div>
+      </div>
+      <div class="team-member" style="text-align:center;color:#fff">
+        <img src="{{ url_for('static', filename='s2.avif') }}" alt="Lead" style="width:120px;height:120px;border-radius:999px;object-fit:cover">
+        <div style="font-weight:600;margin-top:8px">Ava</div>
+        <div class="muted" style="color:#d1d5db">Head of Production</div>
+      </div>
+      <div class="team-member" style="text-align:center;color:#fff">
+        <img src="{{ url_for('static', filename='s4.avif') }}" alt="Manager" style="width:120px;height:120px;border-radius:999px;object-fit:cover">
+        <div style="font-weight:600;margin-top:8px">Liam</div>
+        <div class="muted" style="color:#d1d5db">Customer Experience</div>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}

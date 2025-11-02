@@ -1,0 +1,25 @@
+{% extends '_base.html' %}
+
+{% block title %}My Orders - Michael Shoes{% endblock %}
+
+{% block content %}
+  <h2>My Orders</h2>
+  {% if orders and orders|length > 0 %}
+    <table class="orders">
+      <thead><tr><th>#</th><th>When</th><th>Total</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td>{{ o.id }}</td>
+            <td>{{ o.created_at }}</td>
+            <td>₱{{ o.total }}</td>
+            <td>{{ o.status }}</td>
+            <td><a href="{{ url_for('order_detail', oid=o.id) }}">View</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted">No orders found. Place an order and it will appear here.</p>
+  {% endif %}
+{% endblock %}

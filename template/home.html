@@ -1,0 +1,97 @@
+{% extends '_base.html' %}
+
+{% block title %}Home - Michael Shoes{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="container">
+      <h1>Step into Comfort & Style</h1>
+      <p class="muted">Premium footwear crafted for the modern lifestyle. Free shipping on orders over ₱5000.</p>
+      <div style="margin-top:32px">
+        <a href="{{ url_for('products') }}" class="btn btn-primary">Shop Now</a>
+        <a href="{{ url_for('about') }}" class="btn btn-ghost" style="margin-left:12px">About Us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="margin-top:60px">
+    <div style="text-align:center;max-width:600px;margin:0 auto">
+      <h2 style="font-size:2rem;margin-bottom:16px">Featured Products</h2>
+      <p class="muted" style="margin-bottom:40px">Discover our handpicked selection of premium footwear, designed for both style and comfort.</p>
+    </div>
+
+    <div class="grid">
+      {% for p in (products[:4] if products is defined else []) %}
+        <div class="card" style="animation:fadeIn 0.6s ease-out {{ loop.index0 * 0.1 }}s backwards">
+          <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}" class="product-image">
+          <div class="card-content">
+            <div class="price">₱{{ p.price }}</div>
+            <div style="font-weight:600;margin-bottom:4px" class="product-name">{{ p.name }}</div>
+            <div class="muted" style="font-size:0.9rem;margin-bottom:16px">Free shipping eligible</div>
+            <div style="display:flex;gap:8px">
+              <a href="{{ url_for('product_detail', pid=p.id) }}" class="btn btn-primary">View Details</a>
+              <button class="btn btn-ghost" data-add="{{ p.id }}">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                </svg>
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        <div class="muted" style="text-align:center;grid-column:1/-1;padding:40px">
+          <svg width="40" height="40" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-bottom:16px;opacity:0.5">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+          <p>Visit our products page to browse our full catalog.</p>
+          <a href="{{ url_for('products') }}" class="btn btn-primary" style="margin-top:16px">View All Products</a>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="container" style="margin-top:80px;margin-bottom:40px">
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div style="text-align:center;padding:24px">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);margin-bottom:16px">
+          <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </svg>
+        <h3 style="margin-bottom:8px">Free Shipping</h3>
+        <p class="muted">On orders over ₱5000</p>
+      </div>
+      <div style="text-align:center;padding:24px">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);margin-bottom:16px">
+          <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+        </svg>
+        <h3 style="margin-bottom:8px">Secure Payments</h3>
+        <p class="muted">100% secure checkout</p>
+      </div>
+      <div style="text-align:center;padding:24px">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent);margin-bottom:16px">
+          <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+        </svg>
+        <h3 style="margin-bottom:8px">Easy Returns</h3>
+        <p class="muted">30-day return policy</p>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Intersection Observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.card').forEach(card => {
+    observer.observe(card);
+  });
+</script>
+{% endblock %}

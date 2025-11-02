@@ -1,0 +1,29 @@
+{% extends '_base.html' %}
+
+{% block title %}{{ product.name }} - Michael Shoes{% endblock %}
+
+{% block content %}
+  <div style="display:flex;gap:20px;align-items:flex-start">
+    <div style="flex:1">
+      <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" style="width:100%;max-width:420px;border-radius:8px">
+    </div>
+    <div style="flex:1">
+      <h2>{{ product.name }}</h2>
+      <p class="price">₱{{ product.price }}</p>
+      <p class="muted">High-quality materials and comfortable fit.</p>
+      <div style="margin-top:12px">
+        <label>Size</label>
+        <select id="size-select">
+          <option>7</option><option>8</option><option>9</option><option>10</option>
+        </select>
+      </div>
+      <div style="margin-top:12px">
+        <label>Color</label>
+        <select id="color-select"><option>Black</option><option>White</option></select>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn" data-add="{{ product.id }}" id="add-btn">Add to cart</button>
+      </div>
+    </div>
+  </div>
+{% endblock %}

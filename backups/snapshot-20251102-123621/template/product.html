@@ -1,0 +1,23 @@
+{% extends '_base.html' %}
+
+{% block title %}Products - Michael Shoes{% endblock %}
+
+{% block content %}
+  <h2>Michael Shoes Product Catalog</h2>
+
+  <div class="grid">
+    {% for product in products %}
+      <div class="card">
+        <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+        <div style="margin-top:8px">
+          <div class="price">₱{{ product.price }}</div>
+          <div style="font-weight:600">{{ product.name }}</div>
+          <div style="margin-top:8px;display:flex;gap:8px">
+            <a class="btn" href="{{ url_for('product_detail', pid=product.id) }}">View</a>
+            <button class="btn ghost" data-add="{{ product.id }}">Add</button>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

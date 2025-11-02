@@ -1,0 +1,132 @@
+{% extends '_base.html' %}
+
+{% block title %}Cart - Michael Shoes{% endblock %}
+
+{% block content %}
+<div class="container" style="margin:60px auto">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:40px">
+    <h1 style="font-size:2rem;margin:0">Shopping Cart</h1>
+    <a href="{{ url_for('products') }}" class="btn btn-ghost">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin-right:8px">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path>
+      </svg>
+      Continue Shopping
+    </a>
+  </div>
+
+  {% if cart and cart|length > 0 %}
+    <div class="grid" style="grid-template-columns:1fr 320px;align-items:start;gap:40px">
+      <div class="card">
+        <table class="orders" style="margin:0">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Details</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in cart %}
+              <tr data-cart-row="{{ loop.index0 }}" style="transition:all var(--transition)">
+                <td style="min-width:200px">
+                  <div style="font-weight:500">{{ item.name }}</div>
+                </td>
+                <td>
+                  {% if item.size or item.color %}
+                    <div class="muted" style="font-size:0.9rem">
+                      {% if item.size %}Size: {{ item.size }}{% endif %}
+                      {% if item.color %}{% if item.size %} / {% endif %}Color: {{ item.color }}{% endif %}
+                    </div>
+                  {% else %}
+                    <span class="muted">-</span>
+                  {% endif %}
+                </td>
+                <td style="font-weight:500">₱{{ item.price }}</td>
+                <td style="min-width:120px">
+                  <div style="display:flex;align-items:center;gap:8px">
+                    <input type="number" value="{{ item.quantity }}" min="1" max="99"
+                           class="form-control quantity-input" style="width:60px;text-align:center"
+                           data-qty-{{ loop.index0 }}
+                           data-auto-update="true"
+                           data-qty-index="{{ loop.index0 }}">
+                    <button class="btn btn-ghost" data-action="update" data-index="{{ loop.index0 }}"
+                            style="padding:8px;line-height:1">
+                      <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+                <td>
+                  <button class="btn btn-ghost" data-action="remove" data-index="{{ loop.index0 }}"
+                          style="padding:8px;color:var(--accent)">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                  </button>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:1.25rem;margin-bottom:24px">Order Summary</h3>
+        
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+          <span class="muted">Subtotal</span>
+          <span style="font-weight:500">₱{{ total }}</span>
+        </div>
+        
+        <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+          <span class="muted">Shipping</span>
+          <span style="font-weight:500">{% if total >= 5000 %}Free{% else %}₱250{% endif %}</span>
+        </div>
+        
+        <div style="height:1px;background:var(--border);margin:16px 0"></div>
+        
+        <div style="display:flex;justify-content:space-between;margin-bottom:24px;font-size:1.1rem">
+          <strong>Total</strong>
+          <strong>₱{{ total + (0 if total >= 5000 else 250) }}</strong>
+        </div>
+
+        <a href="{{ url_for('checkout') }}" class="btn btn-primary" style="width:100%">
+          Proceed to Checkout
+        </a>
+        
+        {% if total < 5000 %}
+          <div class="muted" style="font-size:0.9rem;margin-top:16px;text-align:center">
+            Add ₱{{ 5000 - total }} more to qualify for free shipping
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+  {% else %}
+    <div style="text-align:center;padding:60px 0">
+      <svg width="64" height="64" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color:var(--muted);margin-bottom:24px">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+      </svg>
+      <h2 style="font-size:1.5rem;margin-bottom:16px">Your cart is empty</h2>
+      <p class="muted" style="margin-bottom:24px">Looks like you haven't added any items to your cart yet.</p>
+      <a href="{{ url_for('products') }}" class="btn btn-primary">Start Shopping</a>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+@keyframes slide-out {
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+.slide-out {
+  animation: slide-out 0.3s ease-out forwards;
+}
+</style>
+{% endblock %}
