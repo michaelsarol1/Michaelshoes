@@ -8,10 +8,13 @@
   <div class="grid">
     {% for product in products %}
       <div class="card">
-        <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}">
+        <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name }}" class="product-image" onerror="this.onerror=null;this.src='{{ url_for('static', filename='s3.jpg') }}'">
         <div style="margin-top:8px">
           <div class="price">₱{{ product.price }}</div>
-          <div style="font-weight:600">{{ product.name }}</div>
+          <div style="font-weight:600" class="product-name">{{ product.name }}</div>
+          {% if product.description %}
+            <div class="muted" style="font-size:0.9rem;margin:8px 0 12px;line-height:1.5">{{ product.description }}</div>
+          {% endif %}
           <div style="margin-top:8px;display:flex;gap:8px">
             <a class="btn" href="{{ url_for('product_detail', pid=product.id) }}">View</a>
             <button class="btn ghost" data-add="{{ product.id }}">Add</button>

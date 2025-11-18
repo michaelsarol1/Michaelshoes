@@ -23,7 +23,7 @@
     <div class="grid">
       {% for p in (products[:4] if products is defined else []) %}
         <div class="card" style="animation:fadeIn 0.6s ease-out {{ loop.index0 * 0.1 }}s backwards">
-          <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}" class="product-image">
+          <img src="{{ url_for('static', filename=p.image) }}" alt="{{ p.name }}" class="product-image" onerror="this.onerror=null;this.src='{{ url_for('static', filename='s3.jpg') }}'">
           <div class="card-content">
             <div class="price">₱{{ p.price }}</div>
             <div style="font-weight:600;margin-bottom:4px" class="product-name">{{ p.name }}</div>

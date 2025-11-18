@@ -1,154 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Contact Us - Michael Shoes</title>
-  <style>
-    body {
-      font-family: 'Arial', sans-serif;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      color: #333;
-      /* FIX 1: Corrected Flask URL for background image */
-      background-image: url("{{ url_for('static', filename='ker.jpg') }}");
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-    }
+{% extends '_base.html' %}
 
-    header {
-      background-color: white;
-      padding: 30px;
-      text-align: left;
-      border-bottom: 1px solid #eee;
-    }
+{% block title %}Contact - Michael Shoes{% endblock %}
 
-    .header-content {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      font-size: 1.8em;
-      font-weight: bold;
-      color: #ff0000;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      /* Removed 'float: right' from inline style and added it here */
-      padding: 0;
-      margin: 0;
-    }
-
-    nav ul li {
-      margin-left: 30px;
-    }
-
-    nav ul li a {
-      text-decoration: none;
-      color: #333;
-    }
-
-    main {
-      flex-grow: 1;
-      padding: 50px;
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .contact-container {
-      max-width: 600px;
-      width: 100%;
-      background-color: rgba(0, 0, 0, 0.5);
-      padding: 30px;
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .contact-container h2 {
-      text-align: center;
-      margin-bottom: 20px;
-      color: #ff0000;
-    }
-
-    .contact-info {
-      margin-bottom: 20px;
-    }
-
-    .contact-info p {
-      margin: 10px 0;
-      font-size: 1.1em;
-    }
-
-    .map-container {
-      width: 100%;
-      max-width: 600px;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .map-container img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    footer {
-      background-color: white;
-      padding: 10px;
-      text-align: center;
-      font-size: 0.8em;
-      margin-top: auto;
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="header-content">
-      <div class="logo">Michael shoes</div>
-      <nav>
-        <ul>
-          <li><a href="{{ url_for('home') }}">Home</a></li>
-          <li><a href="{{ url_for('product') }}">Product</a></li>
-          <li><a href="{{ url_for('about') }}">About Us</a></li>
-          <li><a href="{{ url_for('contact') }}">Contact</a></li>
-          <li><a href="{{ url_for('login') }}">Login</a></li>
-          <li><a href="{{ url_for('records') }}">Records</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <div class="contact-container">
-      <h2>Contact Us</h2>
-      <div class="contact-info">
-        <p>Feel free to reach out to us with any questions or inquiries.</p>
-        <p>📍 Location: Minglanilla, Tunghaan, Abuno</p>
-        <p>📧 Email: michaelsarol@gmail.com</p>
-        <p>📞 Phone: +09123456789</p>
-      </div>
-    </div>
-
-    <div class="map-container">
-      <img src="{{ url_for('static', filename='map.JPG') }}" alt="Map of Michael Shoes Location">
-    </div>
-  </main>
-
-  <footer>
-    <p>© 2025 Michael Shoes. All rights reserved.</p>
-  </footer>
-
-</body>
-</html>
+{% block content %}
+<section class="container" style="padding:48px 24px;">
+  <div class="card" style="max-width:700px;margin:0 auto;padding:24px">
+    <h2 style="margin-bottom:12px">Contact Us</h2>
+    <p class="muted">Feel free to reach out to us with any questions or inquiries.</p>
+    <ul style="list-style:none;padding:0;margin-top:16px">
+      <li style="margin-bottom:8px">📍 Address: Tunghaan, Minglanilla, Cebu</li>
+      <li style="margin-bottom:8px">📞 Phone: 09653788511</li>
+      <li style="margin-bottom:8px">📧 Email: michaelsarol@gmail.com</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

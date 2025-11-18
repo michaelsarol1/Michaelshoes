@@ -188,6 +188,12 @@ class ShopUI {
       if (sizeSel) size = sizeSel.value;
       if (colorSel) color = colorSel.value;
       
+      if (!size || !color) {
+        this.showToast('Please select size and color');
+        window.location.href = `/product/${pid}`;
+        return;
+      }
+      
       this.addToCart(pid, size, color, 1);
     }
 

@@ -187,6 +187,7 @@ def init_db():
         CREATE TABLE IF NOT EXISTS products (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
+            description TEXT,
             price INTEGER NOT NULL,
             image TEXT
         );
@@ -215,18 +216,35 @@ def init_db():
         );
         ''')
 
-        # Insert sample products if empty
-        cur.execute('SELECT COUNT(*) as c FROM products')
-        if cur.fetchone()['c'] == 0:
-            sample = [
-                ('Air Stride', 1299, 's1.avif'),
-                ('Urban Sprint', 1299, 's2.avif'),
-                ('Classic Leather', 1499, 's4.avif'),
-                ('SportFlex', 1199, 's6.avif'),
-                ('Vintage Classic', 1399, 's7.avif'),
-                ('Trail Blazer', 1599, 's10.avif')
-            ]
-            cur.executemany('INSERT INTO products (name, price, image) VALUES (?, ?, ?)', sample)
+        # Ensure 'description' column exists
+        cur.execute('PRAGMA table_info(products)')
+        cols = [r['name'] for r in cur.fetchall()]
+        if 'description' not in cols:
+            cur.execute('ALTER TABLE products ADD COLUMN description TEXT')
+        
+        # Ensure at least 12 sample products exist
+        cur.execute('SELECT name FROM products')
+        existing = {row['name'] for row in cur.fetchall()}
+        sample = [
+            ('Air Stride', 'Premium running shoes with advanced cushioning', 1299, 's1.avif'),
+            ('Urban Sprint', 'Stylish urban sneakers for daily wear', 1299, 's2.avif'),
+            ('Classic Leather', 'Timeless leather shoes for formal occasions', 1499, 's4.avif'),
+            ('SportFlex', 'Flexible athletic shoes for multiple sports', 1199, 's6.avif'),
+            ('Vintage Classic', 'Retro-styled casual sneakers', 1399, 's7.avif'),
+            ('Trail Blazer', 'Durable trail running shoes', 1599, 's10.avif'),
+            ('City Runner', 'Lightweight city trainers with breathable mesh', 1299, 's3.jpg'),
+            ('Comfort Glide', 'Soft cushioning for all-day comfort', 1199, 's5.webp'),
+            ('Street Pro', 'High-traction sneakers for street performance', 1399, 's8.webp'),
+            ('Night Sprint', 'Reflective runners for evening workouts', 1499, 's9.webp'),
+            ('Eco Pace', 'Eco-friendly materials with great support', 1199, 's11.webp'),
+            ('Prime Knit', 'Seamless knit upper for adaptive fit', 1699, 's12.jpg')
+        ]
+        missing = [t for t in sample if t[0] not in existing]
+        if missing:
+            if 'description' in cols:
+                cur.executemany('INSERT INTO products (name, description, price, image) VALUES (?, ?, ?, ?)', missing)
+            else:
+                cur.executemany('INSERT INTO products (name, price, image) VALUES (?, ?, ?)', [(n, p, i) for (n, d, p, i) in missing])
 
         # Ensure an admin user exists
         cur.execute("SELECT COUNT(*) as c FROM users")
@@ -236,19 +254,26 @@ def init_db():
 
         db.commit()
     else:
-        # Seed in-memory store
-        if len(IN_MEM['products']) == 0:
-            sample = [
-                ('Air Stride', 1299, 's1.avif'),
-                ('Urban Sprint', 1299, 's2.avif'),
-                ('Classic Leather', 1499, 's4.avif'),
-                ('SportFlex', 1199, 's6.avif'),
-                ('Vintage Classic', 1399, 's7.avif'),
-                ('Trail Blazer', 1599, 's10.avif')
-            ]
-            for name, price, img in sample:
+        # Seed in-memory store to ensure 12 products with descriptions
+        existing_names = {p['name'] for p in IN_MEM['products']}
+        sample = [
+            ('Air Stride', 'Premium running shoes with advanced cushioning', 1299, 's1.avif'),
+            ('Urban Sprint', 'Stylish urban sneakers for daily wear', 1299, 's2.avif'),
+            ('Classic Leather', 'Timeless leather shoes for formal occasions', 1499, 's4.avif'),
+            ('SportFlex', 'Flexible athletic shoes for multiple sports', 1199, 's6.avif'),
+            ('Vintage Classic', 'Retro-styled casual sneakers', 1399, 's7.avif'),
+            ('Trail Blazer', 'Durable trail running shoes', 1599, 's10.avif'),
+            ('City Runner', 'Lightweight city trainers with breathable mesh', 1299, 's3.jpg'),
+            ('Comfort Glide', 'Soft cushioning for all-day comfort', 1199, 's5.webp'),
+            ('Street Pro', 'High-traction sneakers for street performance', 1399, 's8.webp'),
+            ('Night Sprint', 'Reflective runners for evening workouts', 1499, 's9.webp'),
+            ('Eco Pace', 'Eco-friendly materials with great support', 1199, 's11.webp'),
+            ('Prime Knit', 'Seamless knit upper for adaptive fit', 1699, 's12.jpg')
+        ]
+        for name, desc, price, img in sample:
+            if name not in existing_names:
                 IN_MEM_COUNTER['products'] += 1
-                IN_MEM['products'].append({'id': IN_MEM_COUNTER['products'], 'name': name, 'price': price, 'image': img})
+                IN_MEM['products'].append({'id': IN_MEM_COUNTER['products'], 'name': name, 'description': desc, 'price': price, 'image': img})
 
         # ensure admin user
         if len(IN_MEM['users']) == 0:
@@ -295,11 +320,7 @@ def home():
 
 @app.route('/about')
 def about():
-    # render existing about page (keeps the original filename)
-    try:
-        return render_template('about us.html')
-    except Exception:
-        return render_template('about.html')
+    return render_template('about.html')
 
 
 @app.route('/contact')
@@ -325,9 +346,12 @@ def product_detail(pid):
 def add_to_cart():
     data = request.get_json() or request.form
     pid = int(data.get('product_id'))
-    size = data.get('size')
-    color = data.get('color')
-    quantity = int(data.get('quantity', 1))
+    size = (data.get('size') or '').strip()
+    color = (data.get('color') or '').strip()
+    quantity = max(1, int(data.get('quantity', 1)))
+
+    if not size or not color:
+        return { 'ok': False, 'message': 'Please select size and color' }, 400
 
     product = query_db('SELECT * FROM products WHERE id = ?', (pid,), one=True)
     if not product:
@@ -375,6 +399,10 @@ def checkout():
         if not cart:
             flash('Your cart is empty')
             return redirect(url_for('products'))
+        missing = next((it for it in cart if not it.get('size') or not it.get('color')), None)
+        if missing:
+            flash('Please select size and color for all items before checkout')
+            return redirect(url_for('product_detail', pid=missing['product_id']))
         total = sum(item['price'] * item['quantity'] for item in cart)
         return render_template('checkout.html', cart=cart, total=total)
 
